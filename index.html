@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Egzamin LHS</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial, sans-serif;
+max-width:1400px;
+margin:auto;
+padding:20px;
+background:#f4f6f8;
+overflow-x:hidden;
+}
+
+.question{
+background:white;
+padding:20px;
+margin-bottom:25px;
+border-radius:10px;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+.question p{
+font-weight:bold;
+line-height:1.6;
+white-space:normal;
+word-break:break-word;
+overflow-wrap:anywhere;
+}
+
+label{
+display:block;
+padding:8px;
+margin-bottom:8px;
+white-space:normal;
+word-break:break-word;
+overflow-wrap:anywhere;
+cursor:pointer;
+}
+
+button{
+padding:15px 25px;
+font-size:18px;
+border:none;
+border-radius:8px;
+background:#007bff;
+color:white;
+cursor:pointer;
+}
+
+#result{
+margin-top:20px;
+font-size:22px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Test Egzaminacyjny</h1>
+
+<form id="quiz"></form>
+
+<button type="button" onclick="checkTest()">Zakończ test</button>
+
+<div id="result"></div>
+
+<script>
+
+const questions = [
+
+{q:`1. Ruch pociągów na linii LHS odbywa się:`,
+a:[`operatywnie według potrzeb,`,`według planu, którym jest wewnętrzny rozkład jazdy pociągów,`,`na podstawie instrukcji LHSr-1.`],c:1},
+
+{q:`2. Dodatek 1 do wewnętrznego rozkładu jazdy pociągów, zawiera:`,
+a:[`Warunki techniczno – ruchowe linii LHS ,`,`Wykaz ostrzeżeń stałych,`,`Tablice odległości do obliczania osiokilometrów.`],c:0},
+
+{q:`3. Dodatek 4 do wewnętrznego rozkładu jazdy pociągów, zawiera:`,
+a:[`Warunki techniczno – ruchowe linii LHS ,`,`Plan organizacji i zestawiania pociągów towarowych,`,`Tablice odległości do obliczania osiokilometrów.`],c:1},
+
+{q:`4. Dodatek 5 do wewnętrznego rozkładu jazdy pociągów, zawiera:`,
+a:[`Warunki techniczno – ruchowe linii LHS ,`,`Wykaz ostrzeżeń stałych,`,`Tablice odległości do obliczania osiokilometrów.`],c:2},
+
+{q:`5. Dodatek 7 do wewnętrznego rozkładu jazdy pociągów, zawiera:`,
+a:[`Warunki techniczno – ruchowe linii LHS`,`Wykaz ostrzeżeń stałych,`,`Tablice odległości do obliczania osiokilometrów.`],c:1},
+
+{q:`6. Długość pociągu jest to:`,
+a:[`suma długości wszystkich pojazdów kolejowych znajdujących się w pociągu,`,`suma długości pojazdów kolejowych bez czynnych pojazdów trakcyjnych,`,`suma długości składów pociągu do której należy doliczyć długość pojazdów trakcyjnych w przypadku uruchomienia pociągu kursującego z prędkością do 120 km/h.`],c:0},
+
+{q:`7. Długość składu pociągu jest to:`,
+a:[`suma długości wagonów i długości pojazdów trakcyjnych czynnych`,`suma długości pojazdów kolejowych włączonych lub zestawionych i przygotowanych do włączenia do pociągu, bez czynnych pojazdów trakcyjnych,`,`suma długości wagonów do której należy doliczyć długość pojazdów trakcyjnych w przypadku uruchomienia pociągu kursującego z prędkością do 120 km/h.`],c:1},
+
+{q:`8. Pociąg jest to:`,
+a:[`skład wagonów lub innych pojazdów kolejowych sprzęgniętych z czynnym pojazdem trakcyjnym lub pojazd trakcyjny, osygnalizowany i przygotowany do jazdy lub znajdujący się w drodze,`,`skład razem zestawionych pojazdów kolejowych, osygnalizowany i przygotowany do jazdy lub znajdujący się w drodze,`,`skład wagonów lub innych pojazdów kolejowych sprzęgniętych z czynnym pojazdem trakcyjnym.`],c:0},
+
+{q:`9. Składem pociągu jest to:`,
+a:[`skład razem zestawionych pojazdów kolejowych z czynnym pojazdem trakcyjnym, przygotowany do jazdy,`,`skład wagonów lub innych pojazdów kolejowych sprzęgniętych z czynnym pojazdem trakcyjnym.`,`skład razem zestawionych pojazdów kolejowych bez czynnego pojazdu trakcyjnego, przygotowany do pociągu lub znajdujący się w pociągu.`],c:2},
+
+{q:`10. Pojazdy kolejowe z czynnymi hamulcami powinny być rozmieszczone równomiernie i w liczbie zapewniającej uzyskanie wymaganej masy hamującej, przy czym:`,
+a:[`pierwszy i ostatni pojazd kolejowy w pociągu powinny mieć czynny hamulec zespolony,`,`dwa ostatnie pojazdy kolejowe w składzie pociągu powinny mieć czynny hamulec zespolony,`,`pierwszy i dwa ostatnie pojazdy kolejowe w składzie pociągu powinny mieć czynny hamulec zespolony.`],c:0},
+
+{q:`11. Rozmieszczenie pojazdów kolejowych z czynnymi hamulcami zespolonymi w składzie pociągu towarowego powinno być równomierne w stosunku do masy pociągu, przy czym w jednej grupie nie powinno być więcej niż:`,
+a:[`2 wagony 2-osiowe lub 1 wagon 4- i więcej osiowy, mające tylko główny przewód powietrzny lub hamulec wyłączony z działania,`,`4 wagony 2-osiowe lub 2 wagony 4- i więcej osiowe, mające tylko główny przewód powietrzny lub hamulec wyłączony z działania,`,`wszystkie pojazdy kolejowe włączane do pociągu powinny mieć sprawny hamulec.`],c:1},
+
+{q:`12. Ostatni pojazd kolejowy w pociągu powinien:`,
+a:[`posiadać miejsca przeznaczone do założenia sygnałów końca pociągu oraz może mieć wbudowane w konstrukcję latarnie sygnału końca pociągu; wagony konstrukcji krajów WNP powinny posiadać co najmniej jedno miejsce przeznaczone do założenia sygnału końca pociągu Pc 5-LHS;`,`posiadać miejsca przeznaczone do założenia sygnałów końca pociągu oraz może mieć wbudowane w konstrukcję latarnie sygnału końca pociągu,`,`wagony konstrukcji krajów WNP powinny posiadać co najmniej jedno miejsce przeznaczone do założenia sygnału końca pociągu Pc 5-LHS.`],c:0},
+
+{q:`13. Na stacji początkowej każdy skład pociągu powinien być poddany oględzinom technicznym, polegającym na sprawdzeniu:`,
+a:[`stanu taboru kolejowego, stanu hamulców, prawidłowości zestawienia, sprzęgnięcia taboru, prawidłowości osygnalizowania oraz prawidłowości załadowania wagonów i umocowania ładunku, jak również braku przeszkód pod kołami tabor,`,`stanu taboru kolejowego, stanu hamulców, prawidłowości zestawienia,`,`prawidłowości załadowania wagonów i umocowania ładunku, jak również braku przeszkód pod kołami tabor`],c:0},
+
+{q:`14. Oględzin technicznych składu pociągu dokonują:`,
+a:[`rewidenci, a tam, gdzie ich nie ma - kierownik manewrów z uprawnieniami ustawiacza,`,`rewidenci, a tam, gdzie ich nie ma - kierownik manewrów z uprawnieniami ustawiacza, pomocnik maszynisty lub inny wyznaczony zgodnie z regulaminem technicznym pracownik - np. maszynista innej lokomotywy,`,`pomocnik maszynisty lub inny wyznaczony zgodnie z regulaminem technicznym pracownik - np. maszynista innej lokomotywy.`],c:1},
+
+{q:`15. Działanie hamulców w pociągu powinno być sprawdzone poprzez wykonanie:`,
+a:[`szczegółowej próby hamulca zespolonego,`,`uproszczonej próby hamulca,`,`oględzin technicznych.`],c:0},
+
+{q:`16. W pociągu powinny znajdować się następujące dokumenty:`,
+a:[`świadectwo sprawności technicznej pojazdu kolejowego, karta próby hamulca i urządzeń pneumatycznych, wykaz pojazdów kolejowych w składzie pociągu,`,`karta próby hamulca i urządzeń pneumatycznych, wykaz pojazdów kolejowych w składzie pociągu, rozkaz pisemny „O”,`,`świadectwo sprawności technicznej pojazdu kolejowego, karta próby hamulca i urządzeń pneumatycznych, wykaz pojazdów kolejowych w składzie pociągu, rozkaz pisemny „O”.`],c:0},
+
+{q:`17. Wykaz pojazdów kolejowych w składzie pociągu sporządza się w:`,
+a:[
+`3 egzemplarzach, przy czym oryginał otrzymuje maszynista (kierownik pociągu), drugi egzemplarz (kopię) pozostawia się na stacji, z której wyprawiany jest pociąg a trzeci otrzymuje stacja przeznaczenia.`,
+`2 egzemplarzach, przy czym oryginał otrzymuje maszynista (kierownik pociągu), a drugi egzemplarz (kopię) pozostawia się na stacji, z której wyprawiany jest pociąg,`,
+`1 egzemplarzu, który otrzymuje maszynista (kierownik pociągu).`
+],c:1},
+
+{q:`18. W wykazie pojazdów kolejowych w składzie pociągu, zwanym dalej "wykazem", zamieszcza się następujące dane:`,
+a:[
+`identyfikatory pojazdów kolejowych włączonych do składu pociągu; długości poszczególnych pojazdów kolejowych i ich długość łączną; masę poszczególnych pojazdów kolejowych (netto, tarę i brutto) i ich masę łączną; masę hamującą rzeczywistą poszczególnych pojazdów kolejowych i ich łączną rzeczywistą masę hamującą; stacje nadania i stacje przeznaczenia wraz z numerami węzłów kolejowych;`,
+`długości poszczególnych pojazdów kolejowych i ich długość łączną; masę poszczególnych pojazdów kolejowych (netto, tarę i brutto) i ich masę łączną; masę hamującą rzeczywistą poszczególnych pojazdów kolejowych i ich łączną rzeczywistą masę hamującą; stacje nadania i stacje przeznaczenia wraz z numerami węzłów kolejowych; i ewentualne informacje o przewożonych towarach niebezpiecznych wraz z numerem klasyfikacyjnym wynikającym z regulaminu RID,`,
+`identyfikatory pojazdów kolejowych włączonych do składu pociągu; długości poszczególnych pojazdów kolejowych i ich długość łączną; masę poszczególnych pojazdów kolejowych (netto, tarę i brutto) i ich masę łączną; masę hamującą rzeczywistą poszczególnych pojazdów kolejowych i ich łączną rzeczywistą masę hamującą; stacje nadania i stacje przeznaczenia wraz z numerami węzłów kolejowych; i ewentualne informacje o przewożonych towarach niebezpiecznych wraz z numerem klasyfikacyjnym wynikającym z regulaminu RID.`
+],c:2},
+
+{q:`19. Masa ogólna pociągu towarowego kursującego z prędkością do 120 km/h jest sumą mas brutto pojazdów kolejowych wraz z ładunkiem, przy czym dla pociągu o masie składu pociągu równej lub większej niż 200 ton jest to:`,
+a:[
+`suma mas wszystkich pojazdów kolejowych bez czynnych pojazdów z napędem;`,
+`suma mas wszystkich pojazdów kolejowych wraz z czynnymi pojazdami z napędem, jeżeli jest to skład próżnych wagonów,`,
+`suma mas wszystkich pojazdów kolejowych wraz z czynnymi pojazdami z napędem, jeżeli jest to skład ładowanych wagonów.`
+],c:0},
+
+{q:`20. Masa ogólna pociągu towarowego kursującego z prędkością do 120 km/h jest sumą mas brutto pojazdów kolejowych wraz z ładunkiem, przy czym dla pociągu o masie składu pociągu mniejszej niż 200 ton jest to:`,
+a:[
+`suma mas wszystkich pojazdów kolejowych wraz z czynnymi pojazdami z napędem,`,
+`suma mas wszystkich pojazdów kolejowych bez czynnych pojazdów z napędem,`,
+`suma mas wszystkich pojazdów kolejowych wraz z czynnymi pojazdami z napędem, jeżeli jest to skład próżnych wagonów.`
+],c:0},
+
+{q:`21. Rzeczywista masa hamująca pociągu jest to:`,
+a:[
+`suma mas wszystkich pojazdów kolejowych wraz z czynnymi pojazdami z napędem,`,
+`suma mas hamujących wszystkich pojazdów kolejowych z czynnymi hamulcami, znajdujących się w pociągu, oprócz czynnych pojazdów kolejowych z napędem a dla pociągów o masie składu pociągu mniejszej niż 200 ton jest to suma mas hamujących wszystkich pojazdów kolejowych wraz z czynnymi pojazdami kolejowymi z napędem,`,
+`suma mas wszystkich pojazdów kolejowych bez czynnych pojazdów z napędem.`
+],c:1},
+
+{q:`22. Masa hamująca wymagana jest to:`,
+a:[
+`masa hamująca wszystkich pojazdów kolejowych,`,
+`masa hamująca określona w rozkładzie jazdy dla danego pociągu,`,
+`najmniejsza masa hamująca w tonach z jaką może być wyprawiony pociąg z prędkością rozkładową.`
+],c:2},
+
+{q:`23. Rzeczywisty posiadany procent masy hamującej jest to:`,
+a:[
+`stosunek masy hamującej rzeczywistej do masy ogólnej pociągu,`,
+`stosunek masy hamującej wymaganej do masy ogólnej pociągu,`,
+`podany jest w rozkładzie jazdy.`
+],c:0},
+
+{q:`24. Rzeczywisty posiadany procent masy hamującej oblicza się gdy:`,
+a:[
+`masa hamująca rzeczywista jest mniejsza lub równa wymaganej,`,
+`masa hamująca rzeczywista jest mniejsza od wymaganej,`,
+`masa hamująca rzeczywista jest większa od wymaganej.`
+],c:1},
+
+{q:`25. Wymagany procent masy hamującej ustalany jest w zależności od:`,
+a:[
+`drogi hamowania, sposobu hamowania pociągu „G” lub „P”, prędkości jazdy pociągu,`,
+`drogi hamowania, prędkości jazdy pociągu i miarodajnych pochyleń,`,
+`drogi hamowania, sposobu hamowania pociągu „G” lub „P”, prędkości jazdy pociągu i miarodajnych pochyleń.`
+],c:2},
+
+{q:`26. Jeżeli rzeczywista masa hamująca pociągu jest mniejsza od wymaganej masy hamującej należy:`,
+a:[
+`zmniejszyć ogólną masę pociągu odpowiednio do posiadanej rzeczywistej masy hamującej lub dodać pojazdy kolejowe z czynnymi hamulcami albo zmniejszyć prędkość pociągu,`,
+`zmniejszyć ogólną masę pociągu odpowiednio do posiadanej rzeczywistej masy hamującej lub dodać pojazdy kolejowe z czynnymi hamulcami,`,
+`dodać pojazdy kolejowe z czynnymi hamulcami albo zmniejszyć prędkość pociągu.`
+],c:0},
+
+{q:`27. Droga hamowania pociągu na linii LHS wynosi:`,
+a:[`800m,`,`1000m,`,`850m.`],c:1},
+
+{q:`28. Składowany na rampach i placach ładunek wolno składować obok toru w odległości co najmniej:`,
+a:[`900 mm od zewnętrznej krawędzi szyny materiały w kopcach (węgiel, tłuczeń, kamienie, ziemia itp.),`,`1600 mm od zewnętrznej krawędzi szyny materiały w kopcach (węgiel, tłuczeń, kamienie, ziemia itp.),`,`1000 mm od zewnętrznej krawędzi szyny materiały w kopcach (węgiel, tłuczeń, kamienie, ziemia itp.).`],c:0},
+
+{q:`29. Składowany na rampach i placach ładunek wolno składować obok toru w odległości co najmniej:`,
+a:[`1000 mm od zewnętrznej krawędzi szyny materiały w kopcach (węgiel, tłuczeń, kamienie, ziemia itp.),`,`1600 mm od zewnętrznej krawędzi szyny materiały w kopcach (węgiel, tłuczeń, kamienie, ziemia itp.),`,`1600 mm od zewnętrznej krawędzi szyny wszelkie inne przedmioty niż składowane w kopcach.`],c:2},
+
+{q:`30. Przy przechodzeniu przez tory zastawione pojazdami kolejowymi należy korzystać z pomostów hamulcowych, przerw między stojącymi pojazdami kolejowymi o ile odległość między nimi wynosi co najmniej:`,
+a:[`20 m lub obejść stojące pojazdy przechodząc przez tor w odległości co najmniej 10 m od ostatniego pojazdu,`,`10 m,`,`20 m.`],c:0},
+
+{q:`31. Znak umowny lub zespół tych znaków za pomocą, których podaje się nakaz wykonania określonych czynności, związanych z ruchem pociągów, manewrami lub bezpieczeństwem mienia kolejowego, pracowników kolejowych i osób trzecich, nazywamy:`,
+a:[`sygnałem,`,`wskaźnikiem,`,`poleceniem.`],c:0},
+
+{q:`32. Wskaźnik jest to:`,
+a:[`znak umowny lub zespół tych znaków za pomocą, których podaje się nakaz wykonania określonych czynności, związanych z ruchem pociągów, manewrami lub bezpieczeństwem mienia kolejowego, pracowników kolejowych i osób trzecich,`,`znak umowny za pomocą, którego podaje się nakazy lub polecenia nie objęte sygnałami, związane z ruchem pociągów, manewrami lub bezpieczeństwem mienia kolejowego, pracowników kolejowych i osób trzecich,`,`znak umowny lub zespół tych znaków za pomocą, których podaje się nakaz wykonania określonych czynności, związanych z ruchem pociągów i manewrami.`],c:1},
+
+{q:`33. Na semaforach świetlnych stosuje się światła koloru:`,
+a:[`czerwonego, zielonego, pomarańczowego,`,`czerwonego, zielonego i białego,`,`czerwonego, zielonego, pomarańczowego i białego.`],c:2},
+
+{q:`34. Obraz sygnałowy może być nadawany:`,
+a:[`jednym lub dwoma światłami jednocześnie,`,`zawsze tylko jednym światłem,`,`instrukcja nie reguluje tego zagadnienia.`],c:0},
+
+{q:`35. Sygnał Rm 4 „Stój” to:`,
+a:[`dwa krótkie i jeden długi tony gwizdkiem lub trąbką kilkakrotnie powtórzone i jednocześnie zataczanie okręgu rozwiniętą chorągiewką, innym przedmiotem lub ręką, a w nocy latarką ze światłem białym,`,`trzy krótkie, szybko po sobie następujące tony gwizdkiem lub trąbką kilkakrotnie powtórzone i jednocześnie zataczanie okręgu rozwiniętą chorągiewką, innym przedmiotem lub ręką, a w nocy latarką ze światłem białym,`,`trzy krótkie, szybko po sobie następujące tony gwizdkiem lub trąbką kilkakrotnie powtórzone i jednocześnie zataczanie okręgu rozwiniętą chorągiewką, innym przedmiotem lub ręką, a w nocy latarką ze światłem czerwonym.`],c:1},
+
+{q:`36. Sygnał Pc 1 „Oznaczenie czoła pociągu lub innego pojazdu kolejowego jadącego na szlaku jednotorowym, w kierunku zasadniczym po torze szlaku dwutorowego lub w dowolnym kierunku po torze szlaku dwu- i wielotorowego z dwukierunkową blokadą liniową to:`,
+a:[`dwa białe światła na przodzie pociągu oraz trzecia oświetlona latarnia z ukośnym białym krzyżem umieszczona w górnej części czoła lokomotywy lub na wierzchołku pługa, gdy pług znajduje się przed lokomotywą,`,`z przodu i z tyłu po jednej latarni z białym światłem od strony czynnego stanowiska maszynisty,`,`dwa lub trzy białe światła na przodzie pociągu, pojazdu trakcyjnego jadącego luzem, ciężkiego pojazdu pomocniczego lub maszyny torowej.`],c:2},
+
+{q:`37. Sygnał Pc 5-LHS „Oznaczenie końca pociągu lub innego pojazdu kolejowego” to:`,
+a:[`jedna tarcza po prawej stronie tylnej ściany ostatniego wagonu w składzie pociągu; tarcza jest prostokątna, podzielona na cztery trójkąty, z których górny i dolny są czerwone, oba zaś boczne – białe; powierzchnia tarczy powinna być wykonana z materiałów odblaskowych,`,`dwie tarcze na tylnej ściany ostatniego wagonu w składzie pociągu; tarcza jest prostokątna, podzielona na cztery trójkąty, z których górny i dolny są czerwone, oba zaś boczne – białe; powierzchnia tarczy powinna być wykonana z materiałów odblaskowych,`,`dwie tarcze w porze dziennej lub latarnie w porze nocnej ze światłem czerwonym na tylnej ściany ostatniego wagonu w składzie pociągu.`],c:0},
+
+{q:`38. Sygnał A 1 „Alarm” to:`,
+a:[`dwa czerwone światła migające na czole lokomotywy i jednocześnie jeden długi i trzy krótkie dźwięki dźwiękowego urządzenia ostrzegającego lokomotywy, powtarzane kilkakrotnie,`,`dwa białe światła migające na czole lokomotywy i jednocześnie trzy długie i trzy krótkie dźwięki dźwiękowego urządzenia ostrzegającego lokomotywy, powtarzane kilkakrotnie,`,`dwa białe światła migające na czole lokomotywy i jednocześnie jeden długi i trzy krótkie dźwięki dźwiękowego urządzenia ostrzegającego lokomotywy, powtarzane kilkakrotnie.`],c:2},
+
+{q:`39. Sygnał A 2 „Pożar” to:`,
+a:[`jeden długi i dwa krótkie dźwięki dźwiękowego urządzenia ostrzegającego lokomotywy, syreny warsztatowej, gwizdawki, syreny alarmowej, trąbki sygnałowej lub gwizdka powtarzane kilkakrotnie,`,`jeden długi i trzy krótkie dźwięki dźwiękowego urządzenia ostrzegającego lokomotywy, syreny warsztatowej, gwizdawki, syreny alarmowej, trąbki sygnałowej lub gwizdka powtarzane kilkakrotnie,`,`trzy krótkie dźwięki dźwiękowego urządzenia ostrzegającego lokomotywy, syreny warsztatowej, gwizdawki, syreny alarmowej, trąbki sygnałowej lub gwizdka powtarzane kilkakrotnie.`],c:0}
+
+
+];
+
+const quiz=document.getElementById("quiz");
+
+questions.forEach((q,i)=>{
+let div=document.createElement("div");
+div.className="question";
+
+let answers="";
+
+q.a.forEach((ans,j)=>{
+answers+=`<label><input type="radio" name="q${i}" value="${j}">${ans}</label>`;
+});
+
+div.innerHTML=`<p>${q.q}</p>${answers}`;
+quiz.appendChild(div);
+});
+
+function checkTest(){
+let correct=0;
+questions.forEach((q,i)=>{
+let selected=document.querySelector(`input[name="q${i}"]:checked`);
+if(selected && Number(selected.value)===q.c) correct++;
+});
+let percent=Math.round(correct/questions.length*100);
+document.getElementById("result").innerText=`Wynik: ${correct}/${questions.length} (${percent}%)`;
+}
+
+</script>
+
+</body>
+</html>
